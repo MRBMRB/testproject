@@ -1,0 +1,13 @@
+name: Workbench testing deployment pilot
+on: workflow_dispatch
+
+permissions: {}
+
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    environment: testing
+    steps:
+      - name: Report pilot result
+        shell: bash
+        run: printf '%s\n' 'Agent Workbench deployment pilot completed.'
