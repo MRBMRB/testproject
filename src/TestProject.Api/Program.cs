@@ -3,6 +3,7 @@ var app = builder.Build();
 
 app.MapGet("/", () => Results.Text("testproject: the pilot repository for Agent Workbench's Stage 4 writes."));
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
+app.MapGet("/version", () => Results.Ok(new { version = "1.0.0" }));
 
 app.Run();
 

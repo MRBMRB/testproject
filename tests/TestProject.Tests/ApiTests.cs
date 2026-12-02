@@ -8,6 +8,8 @@ public sealed class ApiTests(WebApplicationFactory<Program> factory) : IClassFix
 {
     private sealed record Health(string Status);
 
+    private sealed record VersionInfo(string Version);
+
     [Fact]
     public async Task The_root_says_what_this_is()
     {
@@ -24,6 +26,16 @@ public sealed class ApiTests(WebApplicationFactory<Program> factory) : IClassFix
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         var health = await response.Content.ReadFromJsonAsync<Health>(TestContext.Current.CancellationToken);
         Assert.Equal("ok", health?.Status);
+    }
+
+    [Fact]
+    public async Task Version_answers_1_0_0()
+    {
+        using var client = factory.CreateClient();
+        using var response = await client.GetAsync("/version", TestContext.Current.CancellationToken);
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var version = await response.Content.ReadFromJsonAsync<VersionInfo>(TestContext.Current.CancellationToken);
+        Assert.Equal("1.0.0", version?.Version);
     }
 
     [Fact]
