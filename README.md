@@ -19,3 +19,5 @@ dotnet test --solution TestProject.slnx
 
 - Changes reach `main` only through a reviewed pull request whose `build-and-test` check passes.
 - The Agent Workbench GitHub App may create, update and delete only `ai/*` branches, and no tags.
+
+SHIP-034 live check
