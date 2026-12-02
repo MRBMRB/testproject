@@ -1,5 +1,15 @@
 name: Workbench testing deployment pilot
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      awb_commit:
+        description: Full merged commit selected by Workbench
+        type: string
+        required: true
+      awb_deployment_id:
+        description: Workbench deployment attempt ID
+        type: string
+        required: true
 
 permissions: {}
 
@@ -10,4 +20,11 @@ jobs:
     steps:
       - name: Report pilot result
         shell: bash
-        run: printf '%s\n' 'Agent Workbench deployment pilot completed.'
+        env:
+          AWB_COMMIT: ${{ inputs.awb_commit }}
+          AWB_DEPLOYMENT_ID: ${{ inputs.awb_deployment_id }}
+        run: |
+          set -euo pipefail
+          [[ "$AWB_COMMIT" =~ ^([0-9a-f]{40}|[0-9a-f]{64})$ ]]
+          [[ "$AWB_DEPLOYMENT_ID" =~ ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ ]]
+          printf '%s\n' 'Agent Workbench deployment pilot completed.'
